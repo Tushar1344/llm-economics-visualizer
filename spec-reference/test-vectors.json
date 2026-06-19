@@ -1,0 +1,81 @@
+{
+  "notes": [
+    "These vectors test deterministic relationships, not hardware truth.",
+    "Values assume decimal GB and the formulas in specs/formulas.ts."
+  ],
+  "weightMemory": [
+    {
+      "name": "7B FP16",
+      "totalParametersB": 7,
+      "precision": "fp16",
+      "expectedGB": 14
+    },
+    {
+      "name": "70B INT8",
+      "totalParametersB": 70,
+      "precision": "int8",
+      "expectedGB": 70
+    },
+    {
+      "name": "32B INT4",
+      "totalParametersB": 32,
+      "precision": "int4",
+      "expectedGB": 16
+    }
+  ],
+  "expectedSteps": [
+    {
+      "terminationProbability": 1.0,
+      "maxSteps": 6,
+      "expected": 1.0
+    },
+    {
+      "terminationProbability": 0.5,
+      "maxSteps": 3,
+      "expected": 1.75
+    },
+    {
+      "terminationProbability": 0.0,
+      "maxSteps": 4,
+      "expected": 4.0
+    }
+  ],
+  "attentionWork": [
+    {
+      "mode": "full",
+      "n": 1000,
+      "windowTokens": 128,
+      "globalTokens": 8,
+      "expected": 1000000
+    },
+    {
+      "mode": "flash-full",
+      "n": 1000,
+      "windowTokens": 128,
+      "globalTokens": 8,
+      "expected": 550000
+    },
+    {
+      "mode": "sliding-window",
+      "n": 1000,
+      "windowTokens": 128,
+      "globalTokens": 8,
+      "expected": 102400
+    },
+    {
+      "mode": "linear-proxy",
+      "n": 1000,
+      "windowTokens": 128,
+      "globalTokens": 8,
+      "expected": 20000
+    }
+  ],
+  "invariants": [
+    "worstCaseCostDollars >= expectedCostDollars",
+    "cachedInputTokens + freshInputTokens == totalInputTokens",
+    "memoryHeadroomGB < 0 implies isOom",
+    "offeredLoad >= 1 implies isQueueUnstable",
+    "increasing outputTokens does not decrease decodeLatencyMs",
+    "increasing context does not decrease kvMemoryPerRequestGB"
+  ]
+}

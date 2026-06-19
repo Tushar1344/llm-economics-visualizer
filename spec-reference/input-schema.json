@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LLM Economics Visualizer Scenario",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "mode",
+    "request",
+    "model",
+    "serving",
+    "agent",
+    "retrieval",
+    "pricing",
+    "budgets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "illustrative",
+        "preset",
+        "calibrated"
+      ]
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "systemTokens",
+        "userPromptTokens",
+        "historyTokens",
+        "retrievedChunks",
+        "retrievedChunkTokens",
+        "toolSchemaTokens",
+        "averageToolResultTokens",
+        "outputTokens",
+        "cacheHitRate"
+      ],
+      "properties": {
+        "systemTokens": {
+          "type": "number",
+          "minimum": 0
+        },
+        "userPromptTokens": {
+          "type": "number",
+          "minimum": 0
+        },
+        "historyTokens": {
+          "type": "number",
+          "minimum": 0
+        },
+        "retrievedChunks": {
+          "type": "number",
+          "minimum": 0
+        },
+        "retrievedChunkTokens": {
+          "type": "number",
+          "minimum": 0
+        },
+        "toolSchemaTokens": {
+          "type": "number",
+          "minimum": 0
+        },
+        "averageToolResultTokens": {
+          "type": "number",
+          "minimum": 0
+        },
+        "outputTokens": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cacheHitRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "architecture",
+        "totalParametersB",
+        "activeParametersB",
+        "layers",
+        "hiddenSize",
+        "attentionHeads",
+        "kvHeads",
+        "headDim",
+        "weightPrecision",
+        "kvPrecision",
+        "attentionMode",
+        "attentionWindowTokens",
+        "globalTokens"
+      ],
+      "properties": {
+        "architecture": {
+          "enum": [
+            "dense",
+            "moe"
+          ]
+        },
+        "totalParametersB": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "activeParametersB": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "layers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hiddenSize": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "attentionHeads": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kvHeads": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "headDim": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "weightPrecision": {
+          "enum": [
+            "fp32",
+            "fp16",
+            "bf16",
+            "fp8",
+            "int8",
+            "int4"
+          ]
+        },
+        "kvPrecision": {
+          "enum": [
+            "fp32",
+            "fp16",
+            "bf16",
+            "fp8",
+            "int8",
+            "int4"
+          ]
+        },
+        "attentionMode": {
+          "enum": [
+            "full",
+            "flash-full",
+            "sliding-window",
+            "block-sparse",
+            "linear-proxy"
+          ]
+        },
+        "attentionWindowTokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "globalTokens": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "serving": {
+      "type": "object"
+    },
+    "agent": {
+      "type": "object"
+    },
+    "retrieval": {
+      "type": "object"
+    },
+    "pricing": {
+      "type": "object"
+    },
+    "budgets": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}
